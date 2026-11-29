@@ -12,9 +12,8 @@ typedef struct
 } String;
 
 
-
 String string_init();
-String string_create(const u8 src, u64 length);
+String string_create(const u8 *data, u64 length);
 String string_append(String s1, const u8 *data,  u64 length);
 u64 string_length();
 bool string_match(String s1, String s2);
