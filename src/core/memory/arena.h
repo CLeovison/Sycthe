@@ -4,11 +4,11 @@
 #include "datatype.h"
 
 typedef struct{
-     void *data;
      size_t capacity;
      size_t position;
 }Arena;
 
+Arena arena_create
 
 
   
