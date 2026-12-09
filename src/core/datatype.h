@@ -17,6 +17,9 @@ typedef float f32;
 typedef double f64;
 
 
+#define KiB(n) ((u64)(n) << 10)
+#define MiB(n) ((u64)(n) << 20)
+#define GiB(n) ((u64)(n) << 30)
 
 /*
 References for defining the size of the Arena
