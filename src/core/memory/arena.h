@@ -3,11 +3,11 @@
 
 #include "datatype.h"
 
-typedef struct{
-     u8 *start;
-     size_t capacity;
-     size_t position;
-}Arena;
+typedef struct
+{
+     u64 capacity;
+     u64 position;
+} Arena;
 
-Arena arena_init(void);
-#endif 
+Arena *arena_create(u64 capacity);
+#endif

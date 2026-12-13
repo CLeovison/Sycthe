@@ -1,16 +1,18 @@
 #include "arena.h"
 #include <stdlib.h>
 
-Arena arena_init(void){
+/*
+To breakdown the implementation of arena, let's start on how to create an arena implementation
 
-    Arena arena = {
-        .start = NULL,
-        .capacity = 0,
-        .position = 0
-    };
- 
-    if(arena.start == 0 || arena.capacity == 0 || arena.position == 0){
-        return arena;
-    }
+So arena create function would allocate get the allocated size for the arena
+*/
+
+Arena *arena_create(u64 capacity)
+{
+    Arena *arena = (Arena *)malloc(capacity);
+     
+    arena->position = sizeof(Arena);
+    arena->capacity = capacity;
+
     return arena;
 }

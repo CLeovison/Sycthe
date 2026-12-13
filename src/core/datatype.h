@@ -3,10 +3,10 @@
 
 #include <stdint.h>
 
-typedef uint8_t u8;
-typedef uint16_t u16;
-typedef uint32_t u32;
-typedef uint64_t u64;
+typedef uint8_t u8; //Unsigned Integer that represents 0 - 255
+typedef uint16_t u16; //Unsigned Integer that represents 0 - 65,535.
+typedef uint32_t u32; //Unsigsned Integer that represents 0 - 4,294,967,295
+typedef uint64_t u64; //Unsigned Integer that represents 0 - 18,446,744,073,709,551,615
 
 typedef int8_t i8;
 typedef int16_t i16;
