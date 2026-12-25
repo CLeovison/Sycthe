@@ -8,18 +8,16 @@ So arena create function would allocate get the allocated size for the arena
 */
 
 
-/*
-(To Explore): This implementation is the fundamental level of arena allocation, now virtual memory comes into handy,
-(To Do): Explore Virtual Memory, understand what it works and create an explanation how does it work and how it is useful 
-for Arena Implementation.
-*/
 
-Arena *arena_create(u64 capacity)
+Arena *arena_create(u64 commit_size, u64 reserve_size)
 {
-    Arena *arena = (Arena *)malloc(capacity);
-     
-    arena->position = sizeof(Arena);
-    arena->capacity = capacity;
+    Arena *arena;
 
-    return arena;
+
+
+    commit_size = ;
+    reserve_size = ;
+    arena->reserve_size = reserve_size;
+    arena->commit_size = commit_size;
+
 }
