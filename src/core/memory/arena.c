@@ -11,12 +11,13 @@ So arena create function would allocate get the allocated size for the arena
 
 Arena *arena_create(u64 commit_size, u64 reserve_size)
 {
-    Arena *arena;
+    Arena *arena = plat_get_pagesize();
 
 
 
     commit_size = ;
     reserve_size = ;
+    
     arena->reserve_size = reserve_size;
     arena->commit_size = commit_size;
 

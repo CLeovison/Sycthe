@@ -17,6 +17,8 @@ typedef struct
      u64 commit_pos;
 } Arena;
 
+u32 plat_get_pagesize(void);
+
 Arena *arena_create(u64 commit_size, u64 reserve_size);
 void *arena_push(Arena *arena, u64 size);
 void arena_pop();
