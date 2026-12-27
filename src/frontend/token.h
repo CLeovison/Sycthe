@@ -14,6 +14,7 @@ typedef enum
     TOKEN_ELSE,
     TOKEN_FOR,
     TOKEN_RANGE,
+    TOKEN_IN,
     TOKEN_SWITCH,
     TOKEN_CASE,
     TOKEN_BREAK,
@@ -33,6 +34,8 @@ typedef enum
     TOKEN_BOOL,
     TOKEN_DECIMAL,
     TOKEN_DOUBLE,
+    TOKEN_MAP,
+    TOKEN_SIZED_INT,
 
     // Boolean
     TOKEN_TRUE,
@@ -45,6 +48,7 @@ typedef enum
     // String Interpolation
     TOKEN_INTERP_START,
     TOKEN_STRING_CHUNK,
+    TOKEN_STRING_LITERAL,
     TOKEN_INTERP_END,
 
     /// Literals
@@ -52,6 +56,9 @@ typedef enum
     TOKEN_IDENTIFIERS,
 
     TOKEN_NUMBER,
+    TOKEN_FLOAT_LITERAL,
+    TOKEN_DOUBLE_LITERAL,
+    TOKEN_DECIMAL_LITERAL,
 
     // Single Character Token
     TOKEN_LEFT_PAREN,
@@ -73,6 +80,7 @@ typedef enum
     TOKEN_GREATER,
     TOKEN_LESS,
     TOKEN_COLON,
+    TOKEN_DEFINE,
     TOKEN_RBRACKET,
     TOKEN_LBRACKET,
 

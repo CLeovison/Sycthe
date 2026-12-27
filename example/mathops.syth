@@ -1,0 +1,6 @@
+scope mathops;
+
+proc twice(n int) int {
+    result := n * 2;
+    return result;
+}

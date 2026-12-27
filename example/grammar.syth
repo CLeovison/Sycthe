@@ -1,0 +1,14 @@
+/* Nested comments work across lines:
+   /* this section is ignored */ */
+proc subtotal(price decimal, quantity decimal) decimal {
+    return price * quantity;
+}
+
+proc main(index int) {
+    v11 := 1.5f;
+    ratio := 3.0 / 2.0;
+    price := subtotal(1.25d, 2d);
+    label := "🌍 ${price} ${v11 == 1.5f} ${ratio}";
+    if label != "🌍 2.5000 true 1.5" { return -1; }
+    return label[index];
+}

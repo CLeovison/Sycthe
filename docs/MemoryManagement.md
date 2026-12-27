@@ -1,9 +1,42 @@
 # Memory management
 
-This page collects background reading for memory-management decisions in
-Sycthe, especially around arenas and the lifetime of allocated data. These
-links are references, not a specification for the project or a description of
-implemented behavior.
+## Current implementation
+
+Sycthe compiles to native executables through GCC. Compilation and runtime
+memory management are separate decisions: native code can use regions,
+explicit ownership, reference counting or a tracing collector.
+
+- **Compiler:** one 64 MiB OS-backed arena per invocation, including
+  `--check`. Source text, tokens' borrowed slices, the syntax tree and type
+  records share this lifetime. The driver releases the arena on success or
+  failure. This storage is never shared with the compiled program.
+- **Executable:** scalar and aggregate values use normal C value semantics.
+  String literals have static storage. Strings reference immutable bytes;
+  copying a string copies its descriptor. Programs using interpolation have
+  a separate 64 MiB process-lifetime buffer. Formatting and joining consume
+  space, even when the resulting string goes out of scope. Exhaustion stops
+  the program.
+- **Collections:** [native runtime helpers](../src/runtime/native.h) allocate
+  a separate 64 MiB OS-backed arena on first use. Arrays copy their values;
+  slices share array storage, including across procedure returns. Appending
+  can grow into a new buffer. Map copies share a mutable header; deleting
+  entries unlinks them but does not release their storage. Nothing is reset
+  at block or procedure exit. The OS reclaims the arena at process exit.
+  No garbage collector runs.
+
+## Proposed next step (not implemented)
+
+Keep value semantics as the default. Measure peak interpolation storage in
+loops and in procedures that return strings before choosing a heap policy.
+An explicit arena owned by the caller is a reasonable first experiment for
+variable-sized results. Reset temporary storage only when no references can
+escape: a returned string, a struct or union containing one, or an assignment
+to an outer variable can all outlive the producing block. `later` alone
+does not prove that such a reset is safe.
+
+For future shared, long-lived graphs, compare reference counting (including
+how cycles are handled) against tracing collection using real workloads.
+Neither is required merely to keep the language native.
 
 ## Topics to understand
 

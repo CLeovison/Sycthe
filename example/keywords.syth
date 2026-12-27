@@ -1,0 +1,42 @@
+scope demo;
+access mathops;
+
+const Limit = 5;
+enum Status { Negative, Other }
+struct Value { number int }
+struct Error { reason Status }
+union Result { Value, Error }
+contract Transform {
+    proc apply(n int) int;
+}
+
+proc main(n int) {
+    op := Transform{apply: mathops.twice};
+    result := calculate(op, n);
+    if result.is(Error) {
+        switch result.as(Error).reason {
+            case Status.Negative: return -1;
+            default: return -2;
+        }
+    } else {
+        total := result.as(Value).number;
+        for i in range Limit {
+            if i == 3 { break; }
+            total += i;
+        }
+        when (total) { total *= 2; }
+        when (total) { total += 1; }
+        {
+            later { total *= 3; }
+            later total += 2;
+        }
+        return total;
+    }
+}
+
+proc calculate(op Transform, n int) Result {
+    if n < 0 {
+        return Error{reason: Status.Negative};
+    }
+    return Value{number: op.apply(n)};
+}

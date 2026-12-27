@@ -1,0 +1,16 @@
+proc grow(values []int, extra int) []int {
+    return append(values, extra);
+}
+
+proc main() {
+    numbers := [3]int{10, 20, 30};
+    middle := numbers[1:3];
+    middle[0] += 2;
+    values := grow(middle, 8);
+
+    scores := map[string]int{"first": numbers[0], "last": values[2]};
+    scores["sum"] = scores["first"] + numbers[1] + scores["last"];
+    delete(scores, "first");
+    result := u8(scores["sum"] + len(scores));
+    return int(result);
+}

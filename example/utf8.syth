@@ -1,0 +1,13 @@
+const Greeting = "Olá, 世界🌍";
+
+proc echo(ข้อความ string) string {
+    return ข้อความ;
+}
+
+proc main() {
+    挨拶 := echo(Greeting);
+    if 挨拶 == "Olá, 世界🌍" && 挨拶.bytes == 16 {
+        return 挨拶.length;
+    }
+    return -1;
+}
