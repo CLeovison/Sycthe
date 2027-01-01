@@ -16,10 +16,10 @@ typedef int64_t i64;
 typedef float f32;
 typedef double f64;
 
+//Boolean Types
+typedef u8 b8;
+typedef u32 b32;
 
-#define KiB(n) ((u64)(n) << 10)
-#define MiB(n) ((u64)(n) << 20)
-#define GiB(n) ((u64)(n) << 30)
 
 /*
 References for defining the size of the Arena
@@ -42,7 +42,8 @@ when setting up the Arena.
   pass math expressions like MiB(2 + 2).
 */
 #define KiB(n) ((u64)(n) << 10)
-#define MiB(n) ((u64)(n) << 20)
+#define MiB(n) ((u6k4)(n) << 20)
 #define GiB(n) ((u64)(n) << 30)
 
+#define AlignPowTwo();
 #endif

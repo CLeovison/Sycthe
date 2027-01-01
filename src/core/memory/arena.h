@@ -17,12 +17,25 @@ typedef struct
      u64 commit_pos;
 } Arena;
 
-u32 plat_get_pagesize(void);
+
+/*
+Virtual memory operations required by the arena allocator.
+Implementations should provide the appropriate Windows or POSIX behavior.
+*/
+u32 vm_page_size(void);
+
+void *vm_reserve(u64 size);
+i32 vm_commit(); 
+i32 vm_decommit();
+i32 vm_release(); 
+
 
 Arena *arena_create(u64 commit_size, u64 reserve_size);
+void arena_destroy(Arena *arena);
 void *arena_push(Arena *arena, u64 size);
 void arena_pop();
 
 void arena_release(Arena *arena);
 void arena_clear(Arena *arena);
+
 #endif
